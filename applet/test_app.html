@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Phase Prediction Applet</title>
+<style>
+  body { background-color: #000; font-family: Arial, sans-serif; color: white; text-align: center; }
+  .container { display: flex; justify-content: space-around; align-items: flex-start; margin-top: 20px; }
+  .column { background-color: #87c77b; padding: 20px; border-radius: 20px; }
+  .image-block { margin: 10px; }
+  .image-block img { width: 150px; height: 150px; object-fit: contain; }
+  .button { background-color: #4CAF50; border: none; color: white; padding: 20px 40px; font-size: 18px; border-radius: 10px; cursor: pointer; }
+  .spinner { border: 8px solid #f3f3f3; border-top: 8px solid #3498db; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: auto; }
+  @keyframes spin { 100% { transform: rotate(360deg); } }
+</style>
+</head>
+
+<body>
+<h1>Phase Prediction Applet</h1>
+
+<button class="button" onclick="generateNewPhase()">Generate a new phase</button>
+
+<div class="container">
+  <div class="column">
+    <h2>Ground Truth</h2>
+    <div class="image-block"><img id="groundPhase" src="" alt="Ground Phase"></div>
+    <div class="image-block"><img id="groundPSF" src="" alt="Ground PSF"></div>
+  </div>
+
+  <div class="column">
+    <h2>S2P (Ours)</h2>
+    <div class="image-block" id="s2pPredict"><div class="spinner"></div></div>
+    <p>Predicted phase</p>
+    <div class="image-block" id="s2pCorrect"><div class="spinner"></div></div>
+    <p>After Correction</p>
+    <p id="s2pTime">Time to predict: -- seconds</p>
+    <div class="image-block"><img id="s2pResult" src="" alt="S2P Result"></div>
+  </div>
+
+  <div class="column">
+    <h2>HIO</h2>
+    <div class="image-block" id="hioPredict"><div class="spinner"></div></div>
+    <p>Predicted phase</p>
+    <div class="image-block" id="hioCorrect"><div class="spinner"></div></div>
+    <p>After Correction</p>
+    <p id="hioTime">Time to predict: -- seconds</p>
+    <div class="image-block"><img id="hioResult" src="" alt="HIO Result"></div>
+  </div>
+</div>
+
+<script>
+let times = {};
+
+// Preload CSV once
+fetch('times.csv')
+.then(response => response.text())
+.then(data => {
+  const lines = data.trim().split('\n');
+  lines.shift(); // remove header
+  lines.forEach(line => {
+    const [id, s2pTime, hioTime] = line.split(',').map(x => x.trim());
+    times[id] = { s2p: parseFloat(s2pTime), hio: parseFloat(hioTime) };
+  });
+});
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function showSpinner(id) {
+  document.getElementById(id).innerHTML = '<div class="spinner"></div>';
+}
+
+function showImage(id, src) {
+  document.getElementById(id).innerHTML = `<img src="${src}" alt="Image">`;
+}
+
+async function generateNewPhase() {
+  //let idx = Math.floor(Math.random() * 1) + 1; // Random 1..50 (adjust based on your dataset size)
+  let keys = Object.keys(times);
+  let idx = keys[Math.floor(Math.random() * keys.length)];
+  console.log(idx);
+  // Set Ground Truth
+  document.getElementById('groundPhase').src = `phases/phase${idx}.png`;
+  document.getElementById('groundPSF').src = `PSFs/psf${idx}.png`;
+
+  // Set loading spinners
+  showSpinner('s2pPredict');
+  showSpinner('s2pCorrect');
+  showSpinner('hioPredict');
+  showSpinner('hioCorrect');
+
+  // Get times from CSV
+  const t = times[idx];
+  //Print the t
+  console.log(idx);
+  if (!t) { alert('Image not found in CSV'); return; }
+
+  document.getElementById('s2pTime').innerText = `Time to predict: ${t.s2p.toFixed(2)} seconds`;
+  document.getElementById('hioTime').innerText = `Time to predict: ${t.hio.toFixed(2)} seconds`;
+
+  // Wait and then replace spinners with images
+  await sleep(t.s2p * 1000);
+  showImage('s2pPredict', `S2PPhases/phase${idx}.png`);
+  showImage('s2pCorrect', `S2PCorrected/phase${idx}.png`);
+  document.getElementById('s2pResult').src = `S2PResults/result${idx}.png`;
+
+  await sleep((t.hio - t.s2p) * 1000); // only wait the extra needed time
+  showImage('hioPredict', `HIOPhases/phase${idx}.png`);
+  showImage('hioCorrect', `HIOCorrected/phase${idx}.png`);
+  document.getElementById('hioResult').src = `HIOResults/result${idx}.png`;
+}
+</script>
+
+</body>
+</html>

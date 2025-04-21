@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Phase Prediction Applet</title>
+<style>
+  body { background-color: #ffffff; font-family: Arial, sans-serif; color: black; text-align: center; }
+  .container { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 20px; }
+  .block { flex: 1 1 300px; padding: 10px; }
+  .image-block { margin: 10px; min-height: 150px; }
+  .image-block img { width: 150px; height: 150px; object-fit: contain; }
+  .button { background-color: #4CAF50; border: none; color: white; padding: 20px 40px; font-size: 18px; border-radius: 10px; cursor: pointer; }
+  .spinner { border: 8px solid #f3f3f3; border-top: 8px solid #3498db; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: auto; }
+  @keyframes spin { 100% { transform: rotate(360deg); } }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<h1>Phase Prediction Applet</h1>
+
+<button id="generateButton" class="button" onclick="generateNewPhase()" disabled>Loading...</button>
+
+<div class="container">
+  <div class="block">
+    <h2>Ground Truth Phase</h2>
+    <div class="image-block" id="groundPhase"></div>
+
+    <h2>Ground Truth PSF</h2>
+    <div class="image-block" id="groundPSF"></div>
+  </div>
+
+  <div class="block">
+    <h2>S2P Prediction</h2>
+    <div class="image-block" id="s2pPredict"></div>
+    
+    <h2>S2P Correction</h2>
+    <div class="image-block" id="s2pCorrect"></div>
+    
+    
+    <p id="s2pTime"></p>
+    <div class="image-block"><canvas id="s2pChart"></canvas></div>
+  </div>
+
+  <div class="block">
+    <h2>HIO Prediction</h2>
+    <div class="image-block" id="hioPredict"></div>
+   
+    <h2>HIO Correction</h2>
+    <div class="image-block" id="hioCorrect"></div>
+    
+    
+    <p id="hioTime"></p>
+    <div class="image-block"><canvas id="hioChart"></canvas></div>
+  </div>
+</div>
+
+<script>
+let times = {};
+let zernikeData = {};
+let timesLoaded = false;
+let zernikeLoaded = false;
+let s2pChartInstance = null;
+let hioChartInstance = null;
+
+function tryEnableButton() {
+  if (timesLoaded && zernikeLoaded) {
+    const button = document.getElementById('generateButton');
+    button.disabled = false;
+    button.innerText = 'Generate a new phase';
+  }
+}
+
+// Preload times.csv
+fetch('times.csv')
+.then(response => response.text())
+.then(data => {
+  const lines = data.trim().split('\n');
+  lines.shift();
+  lines.forEach(line => {
+    const [id, s2pTime, hioTime] = line.split(',').map(x => x.trim());
+    times[id] = { s2p: parseFloat(s2pTime), hio: parseFloat(hioTime) };
+  });
+  timesLoaded = true;
+  tryEnableButton();
+});
+
+// Preload zernike.csv
+fetch('zernike.csv')
+.then(response => response.text())
+.then(data => {
+  const lines = data.trim().split('\n');
+  lines.shift();
+  lines.forEach(line => {
+    const match = line.match(/^([^,]+),"(.*?)","(.*?)","(.*?)"$/);
+    if (match) {
+      const id = match[1].trim();
+      const gt = JSON.parse(match[2]);
+      const s2p = JSON.parse(match[3]);
+      const hio = JSON.parse(match[4]);
+      zernikeData[id] = { gt, s2p, hio };
+    }
+  });
+  zernikeLoaded = true;
+  tryEnableButton();
+});
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function showSpinner(id) {
+  document.getElementById(id).innerHTML = '<div><div class="spinner"></div><p>Predicting the phase...</p></div>';
+}
+
+function showImage(id, src) {
+  document.getElementById(id).innerHTML = `<img src="${src}" alt="Image">`;
+}
+
+function plotChart(canvasId, xLabels, groundTruth, prediction, predLabel) {
+  const ctx = document.getElementById(canvasId).getContext('2d');
+  return new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: xLabels,
+      datasets: [
+        {
+          label: 'Ground Truth',
+          data: groundTruth,
+          backgroundColor: 'rgba(54, 162, 235, 0.7)'
+        },
+        {
+          label: predLabel,
+          data: prediction,
+          backgroundColor: 'rgba(255, 99, 132, 0.7)'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: { beginAtZero: true }
+      }
+    }
+  });
+}
+
+async function generateNewPhase() {
+  const keys = Object.keys(times);
+  const idx = keys[Math.floor(Math.random() * keys.length)];
+
+  // Clear old charts if they exist
+  if (s2pChartInstance) {
+    s2pChartInstance.destroy();
+    s2pChartInstance = null;
+  }
+  if (hioChartInstance) {
+    hioChartInstance.destroy();
+    hioChartInstance = null;
+  }
+
+  showImage('groundPhase', `phases/phase${idx}.png`);
+  showImage('groundPSF', `PSFs/psf${idx}.png`);
+
+  showSpinner('s2pPredict');
+  showSpinner('s2pCorrect');
+  showSpinner('hioPredict');
+  showSpinner('hioCorrect');
+
+  document.getElementById('s2pTime').innerText = '';
+  document.getElementById('hioTime').innerText = '';
+
+  const t = times[idx];
+  const zData = zernikeData[idx];
+
+  await sleep(t.s2p * 1000);
+  showImage('s2pPredict', `S2PPhases/phase${idx}.png`);
+  showImage('s2pCorrect', `S2PCorrected/phase${idx}.png`);
+  document.getElementById('s2pTime').innerText = `Prediction elapsed time: ${t.s2p.toFixed(2)} seconds`;
+
+  s2pChartInstance = plotChart('s2pChart', [3,4,5,6,7,8,9], zData.gt, zData.s2p, 'S2P Predicted');
+
+  await sleep((t.hio - t.s2p) * 1000);
+  showImage('hioPredict', `HIOPhases/phase${idx}.png`);
+  showImage('hioCorrect', `HIOCorrected/phase${idx}.png`);
+  document.getElementById('hioTime').innerText = `Prediction elapsed time: ${t.hio.toFixed(2)} seconds`;
+
+  hioChartInstance = plotChart('hioChart', [3,4,5,6,7,8,9], zData.gt, zData.hio, 'HIO Predicted');
+}
+</script>
+
+</body>
+</html>
