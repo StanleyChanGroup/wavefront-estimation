@@ -13,22 +13,22 @@
     <meta charset="utf-8">
   <meta name="description" content="IEEE TCI 2025: real-time wavefront estimation from a single PSF measurement by co-designing an asymmetric pupil and a lightweight neural network.">
   <meta name="keywords" content="Wavefront estimation, wavefront sensing, adaptive optics, phase retrieval, neural representation, pupil design, computational imaging">
-  <link rel="canonical" href="https://pages.github.itap.purdue.edu/StanleyChanGroup/wavefront-estimation/">
+  <link rel="canonical" href="https://stanleychangroup.github.io/wavefront-estimation/">
 
   <!-- Link previews (Slack, LinkedIn, X, etc.) -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Stanley Chan Group, Purdue University">
   <meta property="og:title" content="Wavefront Estimation From a Single Measurement: Uniqueness and Algorithms">
   <meta property="og:description" content="IEEE TCI 2025: real-time wavefront estimation from a single PSF measurement by co-designing an asymmetric pupil and a lightweight neural network.">
-  <meta property="og:url" content="https://pages.github.itap.purdue.edu/StanleyChanGroup/wavefront-estimation/">
-  <meta property="og:image" content="https://pages.github.itap.purdue.edu/StanleyChanGroup/wavefront-estimation/images/main_figure.png">
+  <meta property="og:url" content="https://stanleychangroup.github.io/wavefront-estimation/">
+  <meta property="og:image" content="https://stanleychangroup.github.io/wavefront-estimation/images/main_figure.png">
   <meta property="og:image:width" content="4322">
   <meta property="og:image:height" content="2264">
   <meta property="og:image:alt" content="Overview of adaptive optics and how single-measurement wavefront estimation compares with wavefront sensors and computational methods">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Wavefront Estimation From a Single Measurement: Uniqueness and Algorithms">
   <meta name="twitter:description" content="IEEE TCI 2025: real-time wavefront estimation from a single PSF measurement by co-designing an asymmetric pupil and a lightweight neural network.">
-  <meta name="twitter:image" content="https://pages.github.itap.purdue.edu/StanleyChanGroup/wavefront-estimation/images/main_figure.png">
+  <meta name="twitter:image" content="https://stanleychangroup.github.io/wavefront-estimation/images/main_figure.png">
 
   <!-- Google Scholar (Highwire Press tags); keep identical to the published article -->
   <meta name="citation_title" content="Wavefront Estimation From a Single Measurement: Uniqueness and Algorithms">
@@ -51,7 +51,7 @@
   {
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
-    "@id": "https://pages.github.itap.purdue.edu/StanleyChanGroup/wavefront-estimation/#article",
+    "@id": "https://stanleychangroup.github.io/wavefront-estimation/#article",
     "headline": "Wavefront Estimation From a Single Measurement: Uniqueness and Algorithms",
     "name": "Wavefront Estimation From a Single Measurement: Uniqueness and Algorithms",
     "abstract": "Wavefront estimation is an essential component of adaptive optics where the goal is to recover the underlying phase from its Fourier magnitude. While this may sound identical to classical phase retrieval problems, wavefront estimation faces more strict requirements regarding uniqueness because the adaptive optics system needs a unique phase to compensate for the distorted wavefront. Existing real-time wavefront estimation methodologies are dominated by sensing via specialized optical hardware due to their high speed, but they often have a low spatial resolution. It has been suggested that if a computational method could perform fast and accurate wavefront estimation with a single measurement, one can possibly do real-time passive estimation and compensation, hence opening the door to a new generation of medical and defense applications. In this paper, we tackle the wavefront estimation problem by observing that the non-uniqueness is related to the geometry of the pupil shape. By analyzing the source of ambiguities and by breaking the symmetry, we present a joint optics-algorithm approach by co-designing the shape of the pupil and the reconstruction neural network. Using our proposed lightweight neural network, we demonstrate wavefront estimation of a phase of size 128 × 128 at 5,200 frames per second on a CPU computer, achieving an average Strehl ratio up to 0.98 in the noiseless case. We additionally test our method on real measurements using a spatial light modulator.",
@@ -117,9 +117,9 @@
       "propertyID": "DOI",
       "value": "10.1109/TCI.2025.3629320"
     },
-    "url": "https://pages.github.itap.purdue.edu/StanleyChanGroup/wavefront-estimation/",
-    "mainEntityOfPage": "https://pages.github.itap.purdue.edu/StanleyChanGroup/wavefront-estimation/",
-    "image": "https://pages.github.itap.purdue.edu/StanleyChanGroup/wavefront-estimation/images/main_figure.png",
+    "url": "https://stanleychangroup.github.io/wavefront-estimation/",
+    "mainEntityOfPage": "https://stanleychangroup.github.io/wavefront-estimation/",
+    "image": "https://stanleychangroup.github.io/wavefront-estimation/images/main_figure.png",
     "sameAs": [
       "https://doi.org/10.1109/TCI.2025.3629320",
       "https://arxiv.org/abs/2504.09395"
@@ -343,7 +343,7 @@ spatial light modulator.
                 <img src="pix/slm_results/psf2_label.png" alt="Measured PSF from the optical bench, real-data case (b)" class="blend-img-background center-image" style="max-width: 85%; height: auto; margin-bottom: 10px;" />
                 <div class="columns is-centered is-mobile">
                     <div class="column is-half">
-                        <img src="pix/slm_results/realSLM_gt3_label.png" alt="SLM phase pattern (ground truth)" class="blend-img-background center-image" style="max-width: 85%; height: auto;" />
+                        <img src="pix/slm_results/realSLM_gt2_label.png" alt="SLM phase pattern (ground truth), real-data case (b)" class="blend-img-background center-image" style="max-width: 85%; height: auto;" />
                     </div>
                     <div class="column is-half">
                         <img src="pix/slm_results/realSLM_recover2_label.png" alt="Estimated phase, real-data case (b)" class="blend-img-background center-image" style="max-width: 85%; height: auto;" />
@@ -359,7 +359,7 @@ spatial light modulator.
                 <img src="pix/slm_results/psf3_label.png" alt="Measured PSF from the optical bench, real-data case (c)" class="blend-img-background center-image" style="max-width: 85%; height: auto; margin-bottom: 10px;" />
                 <div class="columns is-centered is-mobile">
                     <div class="column is-half">
-                        <img src="pix/slm_results/realSLM_gt3_label.png" alt="SLM phase pattern (ground truth)" class="blend-img-background center-image" style="max-width: 85%; height: auto;" />
+                        <img src="pix/slm_results/realSLM_gt3_label.png" alt="SLM phase pattern (ground truth), real-data case (c)" class="blend-img-background center-image" style="max-width: 85%; height: auto;" />
                     </div>
                     <div class="column is-half">
                         <img src="pix/slm_results/realSLM_recover3_label.png" alt="Estimated phase, real-data case (c)" class="blend-img-background center-image" style="max-width: 85%; height: auto;" />

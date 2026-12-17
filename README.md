@@ -2,4 +2,4 @@
 
 This page is to be updated soon. Head to the index page for more recent updates:
 
-https://pages.github.itap.purdue.edu/StanleyChanGroup/wavefront-estimation/
+https://stanleychangroup.github.io/wavefront-estimation/
