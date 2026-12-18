@@ -3,9 +3,8 @@
 [![Paper](https://img.shields.io/badge/IEEE%20TCI-2025-blue)](https://doi.org/10.1109/TCI.2025.3629320)
 [![arXiv](https://img.shields.io/badge/arXiv-2504.09395-b31b1b)](https://arxiv.org/abs/2504.09395)
 [![Project page](https://img.shields.io/badge/project-page-green)](https://stanleychangroup.github.io/wavefront-estimation/)
-[![tests](https://github.com/StanleyChanGroup/wavefront-estimation/actions/workflows/tests.yml/badge.svg)](https://github.com/StanleyChanGroup/wavefront-estimation/actions/workflows/tests.yml)
 
-Official PyTorch implementation of
+Official implementation of
 
 > **Wavefront Estimation From a Single Measurement: Uniqueness and Algorithms**<br>
 > Nicholas Chimitt, Ali Almuallem, Qi Guo, Stanley H. Chan<br>
@@ -13,8 +12,8 @@ Official PyTorch implementation of
 
 Recovering a wavefront from a single point spread function (PSF) is phase retrieval with a
 stricter notion of uniqueness: an adaptive-optics system must also reject the *trivial*
-ambiguities, most importantly the conjugate flip φ(n) → −φ(−n), which produces the same PSF
-but a worse correction. The paper shows that this ambiguity is a property of the **pupil
+ambiguities, most importantly the conjugate flip (a phase: φ(n) and its conjugate flipped −φ(−n)), which produces the same PSF
+but one would worsen the correction. The paper shows that this ambiguity is a property of the **pupil
 geometry**: with a non-centrosymmetric, aperiodic pupil (e.g. a triangle) the PSF is
 *invertible*, while a circular pupil cannot be inverted uniquely. With an invertible PSF, a
 lightweight network (**S2P**, Space-to-Phase) recovers a 128 × 128 wavefront at thousands of
