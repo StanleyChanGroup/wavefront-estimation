@@ -1,0 +1,21 @@
+# Conda environment for wavefront-estimation.
+#   conda env create -f environment.yml
+#   conda activate wavefront-estimation
+#
+# Tested with Python 3.11, PyTorch 2.8 (CUDA 12.9), NumPy 2.0, PyYAML 6.0, matplotlib 3.10.
+# PyTorch comes from pip. On Linux the default wheel includes CUDA; on Windows it is CPU-only.
+# For a specific CUDA build, comment out the "torch" line below, then run the command from
+# https://pytorch.org/get-started/locally/ inside the environment after creating it.
+name: wavefront-estimation
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=1.22
+  - pyyaml>=6.0
+  - matplotlib>=3.5
+  - pytest>=7
+  - pip
+  - pip:
+      - torch>=2.0
+      - -e .

@@ -1,0 +1,82 @@
+# Shared defaults. Pupil-specific files (triangle.yaml, ...) inherit from this one
+# through `_base_` and only override what differs. Any value can also be changed
+# from the command line, e.g. `--set training.epochs=50 system.pupil.sides=7`.
+
+name: default                 # used to name checkpoints / caches / results
+
+system:
+  grid_size: 128              # N: simulation grid (pupil plane and PSF plane are N x N)
+  crop_size: 60               # networks only see the central crop_size x crop_size PSF pixels
+  pupil:                      # see README "Custom pupils" for all options
+    type: polygon             # polygon | circle | file
+    sides: 3
+    radius: 0.4681            # circumradius, in normalized units (the grid spans [-1, 1))
+    rotation: 0.0             # degrees, counter-clockwise; 0 puts a vertex on the +x axis
+  zernike:
+    num_modes: 21             # ANSI/OSA ordering, j = 0..num_modes-1 (21 modes = radial order <= 5)
+    radius: 0.4681            # radius of the Zernike unit disk; kept fixed across pupils
+    normalized: false         # false = un-normalized polynomials, as in the paper
+
+data:
+  coeff_range: 2.0            # Zernike coefficients ~ U(-coeff_range, coeff_range)
+  zero_modes: [0, 1, 2]       # piston, tip and tilt are not simulated
+  num_train: 24500
+  num_val: 500
+  num_test: 1000
+  seed: 0                     # train uses seed, val seed+1, test seed+2
+  cache_dir: data             # simulated datasets are cached here (set to null to disable)
+  # Train on your own data instead of simulating (see README "Training on your own data"):
+  train_file: null
+  val_file: null
+
+noise:
+  sigma: 2.47e-3              # per-pixel Gaussian std on unit-sum PSFs for the "noisy" condition
+  train_sigma_max: 4.94e-3    # noisy training: sigma ~ U(0, train_sigma_max), drawn per sample
+
+models:
+  s2p:                        # PSF basis coefficients (beta) -> xi coefficients (alpha)
+    psf_basis_size: 100
+    hidden_dim: 400
+    num_layers: 4
+  mlp1:                       # PSF crop (y) -> xi coefficients (alpha)
+    hidden_dim: 400
+    num_layers: 4
+  mlp2:                       # PSF crop (y) -> phase on the pupil pixels (phi)
+    hidden_dim: 400
+    num_layers: 4
+  unrolled_s2p:               # Algorithm 1 of the paper
+    num_stages: 3
+    hidden_dim: 400
+    num_layers: 3
+    training:                 # per-model overrides of the `training` block below
+      epochs: 150
+
+training:
+  epochs: 300
+  batch_size: 128
+  lr: 1.0e-3
+  weight_decay: 0.0
+  warmup_fraction: 0.02       # linear warm-up, then cosine decay to zero
+  grad_clip: 1.0
+  log_every: 10               # epochs between progress lines
+  seed: 0
+  device: auto                # auto | cpu | cuda | cuda:1 | ...
+  output_dir: checkpoints
+
+classical:                    # iterative baselines, run on the full N x N PSF
+  gs:
+    iterations: 500
+  hio:
+    iterations: 500
+    beta: 0.5
+  xi_inr:
+    iterations: 300
+    lr: 0.08
+    hidden_dim: 75
+    num_layers: 2
+    batch_size: 250           # PSFs optimized in parallel (independent networks)
+  zero_outside_crop: true     # noisy condition: zero the measurement outside the crop (as in the paper)
+
+evaluation:
+  seed: 1234                  # seed for test noise and random initializations
+  output_dir: results

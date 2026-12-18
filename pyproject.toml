@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wavefront-estimation"
+version = "1.0.0"
+description = "Wavefront estimation from a single PSF measurement: S2P and related algorithms (IEEE TCI 2025)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Nicholas Chimitt" },
+    { name = "Ali Almuallem" },
+    { name = "Qi Guo" },
+    { name = "Stanley H. Chan" },
+]
+keywords = ["wavefront estimation", "phase retrieval", "adaptive optics", "point spread function", "pytorch"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.22",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+viz = ["matplotlib>=3.5"]
+dev = ["pytest>=7", "matplotlib>=3.5"]
+
+[project.urls]
+Homepage = "https://stanleychangroup.github.io/wavefront-estimation/"
+Repository = "https://github.com/StanleyChanGroup/wavefront-estimation"
+Paper = "https://arxiv.org/abs/2504.09395"
+
+[project.scripts]
+wfe = "wavefront_estimation.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+wavefront_estimation = ["pretrained_manifest.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

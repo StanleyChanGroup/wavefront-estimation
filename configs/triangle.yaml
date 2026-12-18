@@ -1,0 +1,10 @@
+# Triangular pupil: the paper's main "invertible PSF" design.
+_base_: defaults.yaml
+
+name: triangle
+
+system:
+  pupil:
+    type: polygon
+    sides: 3
+    radius: 0.4681

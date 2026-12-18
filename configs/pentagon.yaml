@@ -1,0 +1,10 @@
+# Pentagonal pupil (non-centrosymmetric, about the same area as the triangle).
+_base_: defaults.yaml
+
+name: pentagon
+
+system:
+  pupil:
+    type: polygon
+    sides: 5
+    radius: 0.345

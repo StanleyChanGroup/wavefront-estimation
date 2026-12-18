@@ -1,0 +1,10 @@
+# pip install -r requirements.txt   (then: pip install -e .  to get the `wfe` command)
+#
+# Tested with Python 3.11, torch 2.8.0 (CUDA 12.9), numpy 2.0.1, pyyaml 6.0.2, matplotlib 3.10.6.
+# For GPU training, install the PyTorch build for your CUDA version first:
+# https://pytorch.org/get-started/locally/
+torch>=2.0
+numpy>=1.22
+pyyaml>=6.0
+matplotlib>=3.5   # figures in examples/ only
+pytest>=7         # tests only

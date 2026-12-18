@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "Wavefront Estimation From a Single Measurement: Uniqueness and Algorithms"
+repository-code: "https://github.com/StanleyChanGroup/wavefront-estimation"
+url: "https://stanleychangroup.github.io/wavefront-estimation/"
+license: MIT
+authors:
+  - family-names: Chimitt
+    given-names: Nicholas
+  - family-names: Almuallem
+    given-names: Ali
+  - family-names: Guo
+    given-names: Qi
+  - family-names: Chan
+    given-names: Stanley H.
+preferred-citation:
+  type: article
+  title: "Wavefront Estimation From a Single Measurement: Uniqueness and Algorithms"
+  authors:
+    - family-names: Chimitt
+      given-names: Nicholas
+    - family-names: Almuallem
+      given-names: Ali
+    - family-names: Guo
+      given-names: Qi
+    - family-names: Chan
+      given-names: Stanley H.
+  journal: "IEEE Transactions on Computational Imaging"
+  volume: 11
+  start: 1600
+  end: 1613
+  year: 2025
+  doi: "10.1109/TCI.2025.3629320"
