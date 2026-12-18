@@ -8,7 +8,7 @@ version = "1.0.0"
 description = "Wavefront estimation from a single PSF measurement: S2P and related algorithms (IEEE TCI 2025)."
 readme = "README.md"
 license = { file = "LICENSE" }
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [
     { name = "Nicholas Chimitt" },
     { name = "Ali Almuallem" },

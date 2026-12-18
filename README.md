@@ -57,7 +57,7 @@ conda env create -f environment.yml
 conda activate wavefront-estimation
 ```
 
-**Option B: pip** (into an existing Python ≥ 3.9 environment):
+**Option B: pip** (into an existing Python ≥ 3.10 environment):
 
 ```bash
 pip install -r requirements.txt
